@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOMBSKUY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen">
+            <div class="logo-area">
+                <div class="characters-row">
+                    <span>🧙‍♂️</span><span>🧱</span><span>🐶</span>
+                </div>
+                <h1 class="logo">B💣MSKUY</h1>
+            </div>
+            <div class="form-container">
+                <input type="text" id="username" placeholder="Input Username" autocomplete="off">
+                <select id="difficulty">
+                    <option value="" disabled selected>Select Level</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+                <div class="button-group">
+                    <button id="btn-play" disabled>Play</button>
+                    <button id="btn-instruction">Instruction</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instruction Modal -->
+        <div id="instruction-modal" class="modal hidden">
+            <div class="modal-content">
+                <button class="close-btn" id="btn-close-instruction">❌</button>
+                <h2>How to play game</h2>
+                <ol>
+                    <li>Input Username</li>
+                    <li>Put the bomb</li>
+                    <li>Blow up as many walls as possible</li>
+                    <li>Blow up enemies</li>
+                    <li>Enjoy!</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Countdown Screen -->
+        <div id="countdown-screen" class="screen hidden">
+            <div id="countdown-text">3</div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div id="game-board-container">
+                <div id="game-board"></div>
+            </div>
+            <div id="sidebar">
+                <h2 class="sidebar-title">BOMBSKUY</h2>
+                <div class="player-info">
+                    <p>Player : <span id="display-username"></span></p>
+                    <p>Time : <span id="display-time">00:00</span></p>
+                </div>
+                <div class="stats">
+                    <div id="hearts-container" class="stat-row">
+                        ❤️ ❤️ ❤️
+                    </div>
+                    <div class="stat-row">
+                        <span>💥 = </span><span id="stat-walls">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>🧨 = </span><span id="stat-tnt">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>🧊 = </span><span id="stat-ice">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Modal -->
+        <div id="pause-modal" class="modal hidden">
+            <div class="modal-content text-center">
+                <h2>Game Paused</h2>
+                <button id="btn-continue">Continue</button>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content text-center">
+                <h2>Game Over!</h2>
+                <p>Good job <span id="go-username"></span>! your time <span id="go-time"></span> with results:</p>
+                <div class="go-stats">
+                    <span>💥 = <span id="go-walls">0</span></span>
+                    <span>🧨 = <span id="go-tnt">0</span></span>
+                    <span>🧊 = <span id="go-ice">0</span></span>
+                </div>
+                <div class="button-group">
+                    <button id="btn-save-score">Save Score</button>
+                    <button id="btn-leaderboards">Leaderboards</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboards Modal -->
+        <div id="leaderboards-modal" class="modal hidden">
+            <div class="modal-content text-center">
+                <h2>Leaderboards</h2>
+                <table id="leaderboards-table">
+                    <thead>
+                        <tr>
+                            <th>Player Name</th>
+                            <th>Time</th>
+                            <th>💥</th>
+                            <th>🧨</th>
+                            <th>🧊</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be injected here -->
+                    </tbody>
+                </table>
+                <div class="button-group mt-20">
+                    <button id="btn-play-again">Play Again</button>
+                    <button id="btn-reset-lb">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
